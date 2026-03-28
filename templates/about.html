@@ -1,0 +1,289 @@
+{% load static %}
+<!doctype html>
+
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>About Us | PowerDrive</title>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+    />
+    <script
+      src="https://kit.fontawesome.com/1809c21635.js"
+      crossorigin="anonymous"
+    ></script>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}" />
+    <link rel="stylesheet" href="{% static 'css/main.css' %}" />
+    <script src="{% static 'js/script.js' %}"></script>
+  </head>
+  <body>
+    {%if request.user.is_authenticated %}
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg ev-bg px-4 fixed-top">
+      <div class="container-fluid">
+        <a
+          class="navbar-brand d-flex align-items-center"
+          href="{% url 'aboutpage' %}"
+        >
+          <img
+            src="{% static 'images/logo/powerDrive.png' %}"
+            alt="PowerDrive Logo"
+            class="navbar-logo"
+          />
+        </a>
+
+        <button
+          class="navbar-toggler text-white border-white"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#evNavbar"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div
+          class="collapse navbar-collapse justify-content-center"
+          id="evNavbar"
+        >
+          <ul class="navbar-nav mb-2 mb-lg-0 gap-lg-3">
+            <li class="nav-item">
+              <a href="{% url 'homepage' %}" class="nav-link ev-nav-link active"
+                >Home</a
+              >
+            </li>
+            <li class="nav-item">
+              <a href="{% url 'aboutpage' %}" class="nav-link ev-nav-link"
+                >About</a
+              >
+            </li>
+            <li class="nav-item">
+              <a href="{% url 'chargepage' %}" class="nav-link ev-nav-link"
+                >Charge</a
+              >
+            </li>
+            <li class="nav-item">
+              <a href="{% url 'storepage' %}" class="nav-link ev-nav-link"
+                >Store</a
+              >
+            </li>
+            <li class="nav-item">
+              <a href="{% url 'showroompage' %}" class="nav-link ev-nav-link"
+                >Showroom</a
+              >
+            </li>
+            <li class="nav-item">
+              <a href="{% url 'washpage' %}" class="nav-link ev-nav-link"
+                >Wash</a
+              >
+            </li>
+          </ul>
+        </div>
+
+        <a class="ev-login-icon ms-lg-2" href="{% url 'loginpage' %}">
+          <i class="fa-solid fa-arrow-right-to-bracket"></i>
+        </a>
+      </div>
+    </nav>
+    {%endif%}
+
+    <!-- Hero Section -->
+    <section class="about-hero text-white text-center py-5">
+      <div class="container pt-5 mt-5">
+        <h1 class="display-4 fw-bold">
+          All Your EV Charging Needs in One Place
+        </h1>
+        <p class="lead">
+          Powering India's electric future with smart, reliable, and accessible
+          charging solutions.
+        </p>
+      </div>
+    </section>
+
+    <!-- Features Grid - NOW 6 FEATURES -->
+    <section class="py-5 bg-light">
+      <div class="container">
+        <h2 class="text-center fw-bold mb-5">What Makes Us Different</h2>
+        <div class="row g-4">
+          <!-- Feature 1 -->
+          <div class="col-lg-4 col-md-6">
+            <div class="text-center p-4">
+              <i class="fas fa-charging-station fa-3x text-success mb-3"></i>
+              <h5 class="fw-bold">Extensive Coverage</h5>
+              <p>
+                Tesla Superchargers on highways, CCS fast chargers in cities,
+                CHAdeMO for Japanese EVs, Level 2 for daily charging.
+              </p>
+            </div>
+          </div>
+          <!-- Feature 2 -->
+          <div class="col-lg-4 col-md-6">
+            <div class="text-center p-4">
+              <i class="fas fa-bell fa-3x text-success mb-3"></i>
+              <h5 class="fw-bold">Real-Time Updates</h5>
+              <p>
+                Live availability status, pricing information, queue management,
+                instant notifications.
+              </p>
+            </div>
+          </div>
+          <!-- Feature 3 -->
+          <div class="col-lg-4 col-md-6">
+            <div class="text-center p-4">
+              <i class="fas fa-route fa-3x text-success mb-3"></i>
+              <h5 class="fw-bold">Smart Planning</h5>
+              <p>
+                Intelligent route optimization, battery range calculations,
+                multiple route options, emergency charging alerts.
+              </p>
+            </div>
+          </div>
+          <!-- Feature 4 -->
+          <div class="col-lg-4 col-md-6">
+            <div class="text-center p-4">
+              <i class="fas fa-shield-alt fa-3x text-success mb-3"></i>
+              <h5 class="fw-bold">Trusted Network</h5>
+              <p>
+                Verified charging stations, user reviews & ratings, 24/7
+                customer support, secure payment options.
+              </p>
+            </div>
+          </div>
+          <!-- Feature 5 -->
+          <div class="col-lg-4 col-md-6">
+            <div class="text-center p-4">
+              <i class="fas fa-tools fa-3x text-success mb-3"></i>
+              <h5 class="fw-bold">Rental & Installation</h5>
+              <p>
+                EV charger rental options, flexible booking system, competitive
+                pricing, home & office installation.
+              </p>
+            </div>
+          </div>
+          <!-- NEW FEATURE 6 -->
+          <div class="col-lg-4 col-md-6">
+            <div class="text-center p-4">
+              <i class="fas fa-leaf fa-3x text-success mb-3"></i>
+              <h5 class="fw-bold">Eco-Friendly</h5>
+              <p>
+                100% renewable energy powered stations, carbon offset programs,
+                sustainable infrastructure, green certifications.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Impact Section -->
+    <section class="py-5">
+      <div class="container">
+        <h2 class="text-center fw-bold mb-5">
+          Our Impact on India's EV Journey
+        </h2>
+        <p class="text-center lead mb-5">
+          Leading the charge in India's electric revolution with measurable
+          impact across the nation.
+        </p>
+        <div class="row text-center g-4">
+          <div class="col-md-3">
+            <div class="impact-card p-4 border rounded shadow-sm">
+              <h3 class="text-success fw-bold">50,000+</h3>
+              <p class="fw-semibold" style="color: white">EV Drivers Served</p>
+              <small class="text-muted" style="color: white"
+                >Growing monthly</small
+              >
+            </div>
+          </div>
+          <div class="col-md-3">
+            <div class="impact-card p-4 border rounded shadow-sm">
+              <h3 class="text-success fw-bold">15,000+</h3>
+              <p class="fw-semibold" style="color: white">Charging Stations</p>
+              <small class="text-muted" style="color: white"
+                >Verified & mapped</small
+              >
+            </div>
+          </div>
+          <div class="col-md-3">
+            <div class="impact-card p-4 border rounded shadow-sm">
+              <h3 class="text-success fw-bold">100+</h3>
+              <p class="fw-semibold" style="color: white">Cities Covered</p>
+              <small class="text-muted" style="color: white"
+                >Nationwide reach</small
+              >
+            </div>
+          </div>
+          <div class="col-md-3">
+            <div class="impact-card p-4 border rounded shadow-sm">
+              <h3 class="text-success fw-bold">24/7</h3>
+              <p class="fw-semibold white-text">Support Available</p>
+              <small class="white-text">Always here to help</small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!--  Footer -->
+    <footer class="powerdrive-footer text-light">
+      <div class="container py-5">
+        <div class="row gy-4">
+          <div class="col-md-4">
+            <h3 class="footer-logo">⚡ <span>PowerDrive</span></h3>
+            <p class="footer-about">
+              Drive the future with PowerDrive — find EV charging stations,
+              explore showrooms, and power up a greener tomorrow.
+            </p>
+          </div>
+
+          <div class="col-md-4">
+            <h5 class="footer-title">Quick Links</h5>
+            <ul class="list-unstyled footer-links">
+              <li><a href="{% url 'homepage' %}">🏠 Home</a></li>
+              <li><a href="{% url 'aboutpage' %}">About</a></li>
+              <li><a href="{% url 'chargepage' %}">⚡ Charge</a></li>
+              <li><a href="{% url 'storepage' %}">🛍️ Store</a></li>
+              <li><a href="{% url 'showroompage' %}">🚗 Showroom</a></li>
+              <li><a href="{% url 'washpage' %}">🚿 Wash</a></li>
+            </ul>
+          </div>
+
+          <div class="col-md-4">
+            <h5 class="footer-title">Get in Touch</h5>
+            <p>
+              <i class="fa-solid fa-location-dot"></i> Nashik, Maharashtra,
+              India
+            </p>
+            <p><i class="fa-solid fa-envelope"></i> contact@powerdrive.com</p>
+            <p><i class="fa-solid fa-phone"></i></p>
+
+            <div class="social-icons mt-3">
+              <a href="#"
+                ><i class="fa-brands fa-facebook" style="color: #1d3663"></i
+              ></a>
+              <a href="#"
+                ><i class="fa-brands fa-instagram" style="color: #cb106b"></i
+              ></a>
+              <a href="#"
+                ><i
+                  class="fa-brands fa-square-twitter"
+                  style="color: #2e7ee5"
+                ></i
+              ></a>
+              <a href="#"
+                ><i class="fa-brands fa-linkedin" style="color: #0ecae3"></i
+              ></a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom text-center py-3">
+        <p class="mb-0">
+          &copy; 2025 <span>PowerDrive</span>. All Rights Reserved.
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>

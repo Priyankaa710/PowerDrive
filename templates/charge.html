@@ -1,0 +1,626 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Charge | PowerDrive</title>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" />
+<script src="https://kit.fontawesome.com/1809c21635.js" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="{% static 'css/style.css' %}" />
+<link rel="stylesheet" href="{% static 'css/main.css' %}" />
+<link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+
+<style>
+#map{width:100%;height:350%;border-radius:12px;}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg ev-bg px-4 fixed-top">
+<div class="container-fluid">
+<a class="navbar-brand" href="{% url 'chargepage' %}">
+<img src="{% static 'images/logo/powerDrive.png' %}" class="navbar-logo">
+</a>
+<div class="collapse navbar-collapse justify-content-center">
+<ul class="navbar-nav gap-lg-3">
+<li class="nav-item"><a href="{% url 'homepage' %}" class="nav-link ev-nav-link">Home</a></li>
+<li class="nav-item"><a href="{% url 'aboutpage' %}" class="nav-link ev-nav-link">About</a></li>
+<li class="nav-item"><a href="{% url 'chargepage' %}" class="nav-link ev-nav-link active">Charge</a></li>
+<li class="nav-item"><a href="{% url 'storepage' %}" class="nav-link ev-nav-link">Store</a></li>
+<li class="nav-item"><a href="{% url 'showroompage' %}" class="nav-link ev-nav-link">Showroom</a></li>
+<li class="nav-item"><a href="{% url 'washpage' %}" class="nav-link ev-nav-link">Wash</a></li>
+</ul>
+</div>
+</div>
+</nav>
+
+<!-- MAIN -->
+<div class="ev-mainbox">
+<div class="ev-inner">
+
+<div class="ev-inputs">
+<h5 class="fw-bold mb-3">Plan Your Ride</h5>
+
+<label>From</label>
+<input id="fromInput" class="form-control mb-3" placeholder="Current location">
+
+<label>To</label>
+<input id="toInput" class="form-control mb-3" placeholder="Type destination city">
+
+<button id="searchBtn" class="btn btn-success w-100">Search</button>
+</div>
+
+<div class="ev-map">
+<div id="map"></div>
+</div>
+
+</div>
+</div>
+
+<!--- additional information -->
+<!-- Route Info Card -->
+<!-- Route Info Card (From → To) -->
+<div class="route-info-card mt-4">
+  <h5 class="mb-3">
+    <i class="fa-solid fa-route me-2"></i>
+    Route Summary
+  </h5>
+
+  <!-- From → To -->
+  <div class="route-locations mb-3">
+    <p class="mb-1">
+      <i class="fa-solid fa-location-dot text-success me-2"></i>
+      <b>From:</b> <span id="fromText">Current Location</span>
+    </p>
+    <p class="mb-0">
+      <i class="fa-solid fa-flag-checkered text-danger me-2"></i>
+      <b>To:</b> <span id="stationName">--</span>
+    </p>
+  </div>
+
+  <hr>
+
+  <!-- Distance / Time / Route -->
+  <div class="row text-center">
+
+    <div class="col-md-4 col-6 mb-3">
+      <i class="fa-solid fa-road info-icon"></i>
+      <p class="label">Distance</p>
+      <p class="value"><span id="distanceText">--</span> km</p>
+    </div>
+
+    <div class="col-md-4 col-6 mb-3">
+      <i class="fa-solid fa-clock info-icon"></i>
+      <p class="label">Estimated Time</p>
+      <p class="value"><span id="durationText">--</span> min</p>
+    </div>
+
+    <div class="col-md-4 col-12 mb-3">
+      <i class="fa-solid fa-map-location-dot info-icon"></i>
+      <p class="label">Route Type</p>
+      <p class="value" id="roadType">City Route</p>
+    </div>
+
+  </div>
+</div>
+
+<!-- Charging Stations on Route -->
+<div class="route-info-card mt-4">
+  <h5 class="mb-3">
+    <i class="fa-solid fa-charging-station me-2"></i>
+    Charging Stations on Route
+  </h5>
+
+  <div id="stationsContainer">
+    <p class="text-muted">No stations loaded</p>
+  </div>
+</div>
+
+<!--- styling -->
+<style>
+.route-locations p{
+  font-size:14px;
+  color:#444;
+}
+.route-info-card{
+  background: #ffffff;
+  border-radius: 14px;
+  padding: 20px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+}
+
+.route-info-card h6{
+  font-weight: 600;
+  margin-top: 8px;
+}
+
+.route-info-card p{
+  font-size: 15px;
+  margin-bottom: 0;
+  color: #555;
+}
+
+.info-icon{
+  font-size: 22px;
+  color: #28a745;
+}
+
+/* map buttons styling*/
+.leaflet-control button {
+  width: 36px;
+  height: 36px;
+  border: none;
+  background: white;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+.leaflet-control button:hover {
+  background: #f0f0f0;
+}
+/* buttons additional styling */
+/* ===== Transparent Glass Pan Control Card ===== */
+/* ===== FORCE OVERRIDE LEAFLET CONTROL ===== */
+.leaflet-control,
+.leaflet-control.leaflet-bar {
+  display: flex;
+  flex-direction: column;
+  align-items: center;          /* center horizontally */
+  justify-content: center;      /* center vertically */
+
+  background: rgba(255, 255, 255, 0.06) !important; /* ultra transparent */
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+
+  border-radius: 14px;
+  padding: 10px;
+  border: none !important;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+/* ===== BUTTON STYLE ===== */
+.leaflet-control button {
+  width: 42px;
+  height: 42px;
+  margin: 6px 0;
+  border-radius: 50%;
+  border: none;
+
+  background: rgba(40, 167, 69, 0.9);
+  color: #fff;
+  font-size: 18px;
+  font-weight: 600;
+
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+/* Hover effect */
+.leaflet-control button:hover {
+  background: rgba(40, 167, 69, 1);
+  transform: scale(1.1);
+  box-shadow: 0 6px 12px rgba(40,167,69,0.45);
+}
+
+/* Active */
+.leaflet-control button:active {
+  transform: scale(0.95);
+  box-shadow: none;
+}
+
+/* ===== LEFT + RIGHT ROW (if present) ===== */
+.leaflet-control div {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+/* ===== MAP BELOW CARD (OPTIONAL WRAPPER) ===== */
+.map-pan-wrapper {
+  width: 100%;
+  display: flex;
+  justify-content: center;     /* center card */
+  margin-top: 12px;
+}
+
+/* ===== HIDE DEFAULT LEAFLET BAR SHADOW ===== */
+.leaflet-control.leaflet-bar a {
+  box-shadow: none !important;
+}
+
+/* map style */
+.user-location {
+  width: 18px;
+  height: 18px;
+  background: #1e88e5;
+  border-radius: 50%;
+  box-shadow: 0 0 0 rgba(30,136,229, 0.4);
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0% { box-shadow: 0 0 0 0 rgba(30,136,229,0.4); }
+  70% { box-shadow: 0 0 0 18px rgba(30,136,229,0); }
+  100% { box-shadow: 0 0 0 0 rgba(30,136,229,0); }
+}
+/*hover effect of charging stations info card*/
+.ev-card:hover{
+  transform: scale(1.02);
+  transition: 0.25s;
+}
+
+
+</style>
+
+<footer class="powerdrive-footer text-light" style="margin-top:120px">
+<!--  Footer -->
+  <footer class="powerdrive-footer text-light" style="margin-top: 120px";>
+    <div class="container py-5">
+      <div class="row gy-4">
+        
+       
+        <div class="col-md-4">
+          <h3 class="footer-logo">
+            ⚡ <span>PowerDrive</span>
+          </h3>
+          <p class="footer-about">
+            Drive the future with PowerDrive — find EV charging stations, explore showrooms, and power up a greener tomorrow.
+          </p>
+        </div>
+
+        
+        <div class="col-md-4">
+          <h5 class="footer-title">Quick Links</h5>
+          <ul class="list-unstyled footer-links">
+            <li><a href="{% url 'homepage' %}">🏠 Home</a></li>
+            <li><a href="{% url 'aboutpage' %}">About</a></li>
+            <li><a href="{% url 'chargepage' %}">⚡ Charge</a></li>
+            <li><a href="{% url 'storepage' %}">🛍️ Store</a></li>
+            <li><a href="{% url 'showroompage' %}">🚗 Showroom</a></li>
+            <li><a href="{% url 'washpage' %}">🚿 Wash</a></li>
+          </ul>
+        </div>
+
+        
+        <div class="col-md-4">
+          <h5 class="footer-title">Get in Touch</h5>
+          <p><i class="fa-solid fa-location-dot"></i>  Nashik, Maharashtra, India</p>
+          <p><i class="fa-solid fa-envelope"></i>  contact@powerdrive.com</p>
+          <p><i class="fa-solid fa-phone"></i> </p>
+
+          <div class="social-icons mt-3">
+            <a href="#"><i class="fa-brands fa-facebook" style="color: #1d3663;"></i></a>
+            <a href="#"><i class="fa-brands fa-instagram" style="color: #cb106b;"></i></a>
+            <a href="#"><i class="fa-brands fa-square-twitter" style="color: #2e7ee5;"></i></a>
+            <a href="https://www.linkedin.com/feed/"><i class="fa-brands fa-linkedin" style="color: #0ecae3;"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    
+    <div class="footer-bottom text-center py-3">
+      <p class="mb-0">&copy; 2025 <span>PowerDrive</span>. All Rights Reserved.</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="{% static 'js/script.js' %}"></script>
+</div>
+</footer>
+
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+<script>
+/* map initialization */
+let map = L.map("map").setView([19.4, 73.2], 30);
+
+L.tileLayer(
+  "https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png",
+  { attribution: "© OpenStreetMap © Carto" }
+).addTo(map);
+
+/* ================= PAN CONTROL ================= */
+const PanControl = L.Control.extend({
+  options: { position: "topright" },
+  onAdd() {
+    const div = L.DomUtil.create("div", "leaflet-bar");
+    div.innerHTML = `
+      <button id="pan-up">⬆️</button>
+      <div style="display:flex">
+        <button id="pan-left">⬅️</button>
+        <button id="pan-right">➡️</button>
+      </div>
+      <button id="pan-down">⬇️</button>
+    `;
+    L.DomEvent.disableClickPropagation(div);
+    return div;
+  }
+});
+map.addControl(new PanControl());
+
+document.addEventListener("click", e => {
+  if (e.target.id === "pan-up") map.panBy([0, -120]);
+  if (e.target.id === "pan-down") map.panBy([0, 120]);
+  if (e.target.id === "pan-left") map.panBy([-120, 0]);
+  if (e.target.id === "pan-right") map.panBy([120, 0]);
+});
+
+/* global vars */
+let userLat = null;
+let userLon = null;
+let userMarker = null;
+let destinationMarker = null;
+let routeLine = null;
+let glowLine = null;
+let evstationmarker = [];
+
+/* all marks and routes clear*/
+function clearRoute() {
+  if (routeLine) map.removeLayer(routeLine);
+  if (glowLine) map.removeLayer(glowLine);
+  if (destinationMarker) map.removeLayer(destinationMarker);
+  if (userMarker) map.removeLayer(userMarker);
+
+  evstationmarker.forEach(m => map.removeLayer(m));
+  evstationmarker = [];
+}
+
+/* get city name */
+async function getCityName(lat, lon) {
+  try {
+    const res = await fetch(
+      `https://nominatim.openstreetmap.org/reverse?lat=${lat}&lon=${lon}&format=json`,
+      { headers: { "User-Agent": "PowerDrive-App" } }
+    );
+    const data = await res.json();
+    return (
+      data?.address?.city ||
+      data?.address?.town ||
+      data?.address?.village ||
+      "Current Location"
+    );
+  } catch {
+    return "Current Location";
+  }
+}
+
+/*geolocation for getting the user currect location*/
+if (navigator.geolocation) {
+  navigator.geolocation.getCurrentPosition(async pos => {
+    userLat = pos.coords.latitude;
+    userLon = pos.coords.longitude;
+    //set to the new current view of the map
+    map.setView([userLat,userLon],13);
+
+    await fetch("/api/receive-location/", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      credentials: "same-origin",
+      body: JSON.stringify({ lat: userLat, lng: userLon })
+    });
+
+    const city = await getCityName(userLat, userLon);
+    document.getElementById("fromText").innerText = city;
+
+    userMarker = L.marker([userLat, userLon])
+      .addTo(map)
+      .bindPopup(city)
+      .openPopup();
+
+    map.setView([userLat, userLon], 13);
+  });
+}
+
+/* search button */
+document.getElementById("searchBtn").addEventListener("click", () => {
+  clearRoute();
+  const fromCity = document.getElementById("fromInput").value.trim();
+  const toCity = document.getElementById("toInput").value.trim();
+
+  if (!toCity) {
+    alert("Enter destination city");
+    return;
+  }
+
+  if (fromCity) {
+    fetch(`https://nominatim.openstreetmap.org/search?q=${fromCity}&format=json&limit=1`, {
+      headers: { "User-Agent": "PowerDrive-App" }
+    })
+      .then(res => res.json())
+      .then(data => {
+        if (!data.length) {
+          alert("Invalid From city");
+          return;
+        }
+
+        const lat = +data[0].lat;
+        const lon = +data[0].lon;
+        //set to the new current view of the map
+        map.setView([userLat,userLon],13);
+
+        const cityName = data[0].display_name.split(",")[0];
+
+        fetch("/api/receive-location/", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          credentials: "same-origin",
+          body: JSON.stringify({ lat, lng: lon })
+        });
+
+        userMarker = L.marker([lat, lon])
+          .addTo(map)
+          .bindPopup(cityName)
+          .openPopup();
+
+        document.getElementById("fromText").innerText = cityName;
+        map.setView([lat, lon], 12);
+
+        sendDestination(toCity);
+      });
+  } else {
+    sendDestination(toCity);
+  }
+});
+
+/* send destination and route */
+function sendDestination(city) {
+  fetch("/api/receive-destination/", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    credentials: "same-origin",
+    body: JSON.stringify({ user_destination: city })
+  })
+    .then(() => fetch("/api/route/"))
+    .then(res => res.json())
+    .then(data => {
+      if (data.error) {
+        alert(data.error);
+        return;
+      }
+
+      document.getElementById("distanceText").innerText = data.distance_km;
+      document.getElementById("durationText").innerText = data.duration_min;
+      document.getElementById("stationName").innerText = data.destination_name;
+      document.getElementById("roadType").innerText = data.distance_km > 20 ? "Highway" : "City Road";
+
+      const coords = data.geometry.coordinates.map(c => [c[1], c[0]]);
+
+      routeLine = L.polyline(coords, { color: "#00c853", weight: 4 }).addTo(map);
+      glowLine = L.polyline(coords, { color: "#00e676", weight: 10, opacity: 0.3 }).addTo(map);
+
+      destinationMarker = L.marker(data.destination_cords)
+        .addTo(map)
+        .bindPopup(data.destination_name)
+        .openPopup();
+
+      map.fitBounds(routeLine.getBounds());
+
+      renderStations(data.ev_stations_data || []);
+    });
+}
+
+/* render stations nd get innfo about the prticular function */
+function renderStations(stations) {
+  const container = document.getElementById("stationsContainer");
+  container.innerHTML = "";
+
+  if (!Array.isArray(stations) || stations.length === 0) {
+    container.innerHTML = "<p class='text-muted'>No charging stations found.</p>";
+    return;
+  }
+
+  stations.forEach((s, index) => {
+    // safety checks – UI / route crash avoid
+    if (!s || !s.Latitude || !s.Longitude) return;
+
+    const conn =
+      (s.connection && s.connection.length > 0)
+        ? s.connection[0]
+        : {};
+
+    let fastcharger = "No";
+    if (conn.Level && conn.Level.IsFastChargeCapable === "true") {
+      fastcharger = "Yes";
+    }
+
+    const addressText = Array.isArray(s.Address)
+      ? s.Address.join(", ")
+      : "--";
+
+    // map marker
+    const m = L.marker([s.Latitude, s.Longitude])
+      .addTo(map)
+      .bindPopup(`
+        <b>${index + 1}. ${s.Name ?? "N/A"}</b><br>
+        📍 ${addressText}
+      `);
+
+    evstationmarker.push(m);
+
+    // UI card (EXACT SAME AS YOUR OLD innerHTML)
+    const div = document.createElement("div");
+    div.className = "mb-3 p-2 border-bottom";
+
+    div.innerHTML = `
+  <div style="
+    border-radius:14px;
+    padding:14px 16px;
+    margin-bottom:12px;
+    background:linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+    color:#fff;
+    box-shadow:0 10px 25px rgba(0,0,0,0.25);
+    font-family: 'Segoe UI', sans-serif;
+  ">
+
+    <div style="font-size:16px;font-weight:600;margin-bottom:4px;">
+      ${index + 1}. ${s.Name}
+    </div>
+
+    <div style="font-size:12px;color:#cfd8dc;margin-bottom:8px;">
+      📍 ${addressText}
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;font-size:13px;">
+
+      <div><b>🚗 Distance:</b> ${Math.round(s.Distance ?? 0)} km</div>
+      <div><b>⚡ Status:</b> ${s.Status ?? "--"}</div>
+
+      <div><b>🔓 Usage:</b> ${s.Usage ?? "--"}</div>
+      <div><b>🔌 Charger:</b> ${conn.ConnectionType?.Title ?? "--"}</div>
+
+      <div><b>⚡ Fast:</b>
+        <span style="
+          color:${fastcharger === "Yes" ? "#00e676" : "#ff5252"};
+          font-weight:600;
+        ">
+          ${fastcharger}
+        </span>
+      </div>
+
+      <div><b>🔢 Qty:</b> ${s.Quantity ?? "--"}</div>
+
+      <div><b>🔄 Current:</b> ${conn.CurrentType?.Title ?? "--"}</div>
+      <div><b>⚙️ Power:</b> ${conn.PowerKW ?? "--"} kW</div>
+    </div>
+
+    <div style="
+      margin-top:8px;
+      font-size:12px;
+      color:#b0bec5;
+      border-top:1px solid rgba(255,255,255,0.15);
+      padding-top:6px;
+    ">
+      💬 ${conn.Level?.Comments ?? "No comments"}
+    </div>
+
+  </div>
+`;
+
+    container.appendChild(div);
+  });
+}
+
+</script>
+
+<!--
+div.innerHTML = `
+      <b>${index+1}. ${s.Name}</b><br>
+      <small>${s.Address.join(", ")}</small><br>
+      
+      Distance: ${Math.round(s.Distance)?? "--"} km<br>
+      Status: ${s.Status}<br>
+      Usage: ${s.Usage}<br>
+      Charger: ${conn.ConnectionType?.Title ?? "--"} <br>
+      Fast Charger: ${fastcharger}<br>
+      Connection Quantity: ${s.Quantity ?? "--"}<br>
+      Comments: ${conn.Level?.Comments ?? "--"} <br>
+      Current Type: ${conn.CurrentType?.Title ?? "--"} <br>
+      Power: ${conn.PowerKW ?? "--"} kW
+    `;
+-->
+</body>
+</html>

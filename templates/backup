@@ -1,0 +1,382 @@
+
+{"name": "Tata EV Nashik", "brand": "Tata Motors", "lat": 20.0253, "lon": 73.8567},
+    {"name": "MG EV Nashik", "brand": "MG Motors", "lat": 20.0352, "lon": 73.8421},
+    {"name": "Mahindra EV Nashik", "brand": "Mahindra", "lat": 20.0151, "lon": 73.8609},
+    
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Showroom | PowerDrive</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" />
+  <script src="https://kit.fontawesome.com/1809c21635.js" crossorigin="anonymous"></script>
+  <link rel="stylesheet" href="{% static 'css/style.css' %}" />
+  <link rel="stylesheet" href="{% static 'css/main.css' %}" />
+  
+</head>
+<body>
+  <!-- Navbar -->
+  
+  <nav class="navbar navbar-expand-lg ev-bg px-4 fixed-top">
+    <div class="container-fluid">
+
+      
+      <a class="navbar-brand d-flex align-items-center" href="{% url 'homepage' %}">
+        <img src="{% static 'images/logo/powerDrive.png' %}" alt="PowerDrive Logo" class="navbar-logo">
+      </a>
+
+      
+      <button class="navbar-toggler text-white border-white" type="button" data-bs-toggle="collapse" data-bs-target="#evNavbar">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      
+      <div class="collapse navbar-collapse justify-content-center" id="evNavbar">
+        <ul class="navbar-nav mb-2 mb-lg-0 gap-lg-3">
+          <li class="nav-item"><a href="{% url 'homepage' %}" class="nav-link ev-nav-link active" >Home</a></li>
+          <li class="nav-item"><a href="{% url 'aboutpage' %}" class="nav-link ev-nav-link" >About</a></li>
+          <li class="nav-item"><a href="{% url 'chargepage' %}" class="nav-link ev-nav-link" >Charge</a></li>
+          <li class="nav-item"><a href="{% url 'storepage' %}" class="nav-link ev-nav-link" >Store</a></li>
+          <li class="nav-item"><a href="{% url 'showroompage' %}" class="nav-link ev-nav-link" >Showroom</a></li>
+          <li class="nav-item"><a href="{% url 'washpage' %}" class="nav-link ev-nav-link" >Wash</a></li>
+        </ul>
+      </div>
+
+      
+      <a class="ev-login-icon ms-lg-2" href="{% url 'loginpage' %}">
+        <i class="fa-solid fa-arrow-right-to-bracket"></i>
+      </a>
+
+    </div>
+  </nav>
+  <!-- RIGHT BIG BOX -->
+    <div class="ev-mainbox" >
+
+      <div class="ev-inner">
+
+        <!-- LEFT INPUT AREA -->
+        <div class="ev-inputs">
+          <h5 class="mb-3 fw-bold">Plan Your Ride</h5>
+
+          <label class="fw-semibold">Your Location</label>
+          <input type="text" class="form-control mb-3" placeholder="Enter your location">
+
+          <label class="fw-semibold">Where To Go?</label>
+          <input type="text" class="form-control mb-3" placeholder="Enter destination">
+
+          <button class="btn btn-success w-100 mt-2">Search</button>
+        </div>
+
+        <!-- RIGHT MAP -->
+        <div class="ev-map">
+          
+          <iframe 
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d241317.1161003304!2d72.74109974999998!3d19.08219780000001!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3be7b63c8b3b3749%3A0xb6a093c7d6a0ecc0!2sMumbai%2C%20Maharashtra!5e0!3m2!1sen!2sin!4v1700000000000"
+          width="100%" height="350" style="border:0;" allowfullscreen="" loading="lazy">
+        </iframe>
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+</div>
+<!--  Footer -->
+  <footer class="powerdrive-footer text-light" style="margin-top: 120px";>
+    <div class="container py-5">
+      <div class="row gy-4">
+        
+       
+        <div class="col-md-4">
+          <h3 class="footer-logo">
+            ⚡ <span>PowerDrive</span>
+          </h3>
+          <p class="footer-about">
+            Drive the future with PowerDrive — find EV charging stations, explore showrooms, and power up a greener tomorrow.
+          </p>
+        </div>
+
+        
+        <div class="col-md-4">
+          <h5 class="footer-title">Quick Links</h5>
+          <ul class="list-unstyled footer-links">
+            <li><a href="{% url 'homepage' %}">🏠 Home</a></li>
+            <li><a href="{% url 'aboutpage' %}">About</a></li>
+            <li><a href="{% url 'chargepage' %}">⚡ Charge</a></li>
+            <li><a href="{% url 'storepage' %}">🛍️ Store</a></li>
+            <li><a href="{% url 'showroompage' %}">🚗 Showroom</a></li>
+            <li><a href="{% url 'washpage' %}">🚿 Wash</a></li>
+          </ul>
+        </div>
+
+        
+        <div class="col-md-4">
+          <h5 class="footer-title">Get in Touch</h5>
+          <p><i class="fa-solid fa-location-dot"></i>  Nashik, Maharashtra, India</p>
+          <p><i class="fa-solid fa-envelope"></i>  contact@powerdrive.com</p>
+          <p><i class="fa-solid fa-phone"></i>  +91 7773919511</p>
+
+          <div class="social-icons mt-3">
+            <a href="#"><i class="fa-brands fa-facebook" style="color: #1d3663;"></i></a>
+            <a href="https://www.instagram.com/kalyanisonawane1310/"><i class="fa-brands fa-instagram" style="color: #cb106b;"></i></a>
+            <a href="#"><i class="fa-brands fa-square-twitter" style="color: #2e7ee5;"></i></a>
+            <a href="https://www.linkedin.com/feed/"><i class="fa-brands fa-linkedin" style="color: #0ecae3;"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    
+    <div class="footer-bottom text-center py-3">
+      <p class="mb-0">&copy; 2025 <span>PowerDrive</span>. All Rights Reserved.</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="{% static 'js/script.js' %}"></script>
+</body>
+</html>
+
+
+#showrooom page backup
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Showroom | PowerDrive</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" />
+  <script src="https://kit.fontawesome.com/1809c21635.js" crossorigin="anonymous"></script>
+  <link rel="stylesheet" href="{% static 'css/style.css' %}" />
+  <link rel="stylesheet" href="{% static 'css/main.css' %}" />
+  
+</head>
+<body>
+  <style>
+    
+    /* ==== Glass Card ==== */
+.ev-glass{
+  background: rgba(255,255,255,0.9);
+  backdrop-filter: blur(14px);
+  border-radius: 20px;
+  padding: 20px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.18);
+}
+
+/* ==== Inputs ==== */
+.ev-label{
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+.ev-input{
+  border-radius: 12px;
+  padding: 10px 12px;
+}
+
+/* ==== Divider ==== */
+.ev-divider{
+  height:1px;
+  background:#eaeaea;
+  margin:15px 0;
+}
+
+/* ==== Showroom Card ==== */
+.ev-card{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:12px;
+  border-radius:14px;
+  background:#fff;
+  margin-bottom:10px;
+  cursor:pointer;
+  box-shadow: 0 6px 18px rgba(0,0,0,.08);
+  transition:all .2s ease;
+}
+.ev-card:hover{
+  transform: translateY(-2px);
+  box-shadow:0 10px 25px rgba(0,0,0,.15);
+}
+
+/* ==== Map ==== */
+#map{
+  width:100%;
+  height:420px;
+  border-radius:20px;
+}
+.ev-map-shadow{
+  box-shadow:0 20px 40px rgba(0,0,0,.25);
+  border-radius:20px;
+}
+
+/* ==== Layout ==== */
+.ev-inner{
+  display:flex;
+  gap:22px;
+}
+.ev-inputs{
+  width:330px;
+}
+
+  </style>
+  <!-- Navbar -->
+  
+  <nav class="navbar navbar-expand-lg ev-bg px-4 fixed-top">
+    <div class="container-fluid">
+
+      
+      <a class="navbar-brand d-flex align-items-center" href="{% url 'homepage' %}">
+        <img src="{% static 'images/logo/powerDrive.png' %}" alt="PowerDrive Logo" class="navbar-logo">
+      </a>
+
+      
+      <button class="navbar-toggler text-white border-white" type="button" data-bs-toggle="collapse" data-bs-target="#evNavbar">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      
+      <div class="collapse navbar-collapse justify-content-center" id="evNavbar">
+        <ul class="navbar-nav mb-2 mb-lg-0 gap-lg-3">
+          <li class="nav-item"><a href="{% url 'homepage' %}" class="nav-link ev-nav-link active" >Home</a></li>
+          <li class="nav-item"><a href="{% url 'aboutpage' %}" class="nav-link ev-nav-link" >About</a></li>
+          <li class="nav-item"><a href="{% url 'chargepage' %}" class="nav-link ev-nav-link" >Charge</a></li>
+          <li class="nav-item"><a href="{% url 'storepage' %}" class="nav-link ev-nav-link" >Store</a></li>
+          <li class="nav-item"><a href="{% url 'showroompage' %}" class="nav-link ev-nav-link" >Showroom</a></li>
+          <li class="nav-item"><a href="{% url 'washpage' %}" class="nav-link ev-nav-link" >Wash</a></li>
+        </ul>
+      </div>
+
+      
+      <a class="ev-login-icon ms-lg-2" href="{% url 'loginpage' %}">
+        <i class="fa-solid fa-arrow-right-to-bracket"></i>
+      </a>
+
+    </div>
+  </nav>
+  <!-- RIGHT BIG BOX -->
+    <div class="ev-mainbox">
+      
+      <div class="ev-inner">
+
+        <!-- LEFT INPUT AREA -->
+        <div class="ev-inputs ev-glass">
+          <h5 class="fw-bold mb-3">Find EV Showroom</h5>
+
+          <label class="ev-label">Your Location</label>
+          <input class="form-control ev-input mb-3" value="Current Location" disabled>
+
+          <label class="ev-label">Brand</label>
+          <select class="form-select ev-input mb-3">
+            
+            <option>All Brands</option>
+            <option>Tata Motors</option>
+            <option>MG Motors</option>
+            <option>Mahindra</option>
+            <option>Tesla</option>
+            <option>Audi</option>
+            <option>BMW</option>
+            <option>Volvo</option>
+            <option>BYD</option>
+            <option>Hyundai</option>
+            <option>Toyota</option>
+            <option>Nissan</option>
+            <option>Kia</option>
+          
+          </select>
+
+          <label class="ev-label">Radius</label>
+          <select class="form-select ev-input mb-3">
+            <option>5 km</option>
+            <option selected>10 km</option>
+            <option>20 km</option>
+          </select>
+
+          <div class="ev-divider"></div>
+
+          <!-- showroom cards -->
+          <div class="ev-card">
+            <div>
+              <b>Tata EV Nashik</b>
+              <div class="text-muted small">🚗 Tata • 4.2 km</div>
+            </div>
+            <button class="btn btn-sm btn-outline-success">Route</button>
+          </div>
+
+      </div>
+      
+        <!-- RIGHT MAP -->
+        <div class="ev-map">
+          
+          <iframe 
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d241317.1161003304!2d72.74109974999998!3d19.08219780000001!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3be7b63c8b3b3749%3A0xb6a093c7d6a0ecc0!2sMumbai%2C%20Maharashtra!5e0!3m2!1sen!2sin!4v1700000000000"
+          width="100%" height="350" style="border:0;" allowfullscreen="" loading="lazy">
+        </iframe>
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+</div>
+<!--  Footer -->
+  <footer class="powerdrive-footer text-light" style="margin-top: 120px";>
+    <div class="container py-5">
+      <div class="row gy-4">
+        
+       
+        <div class="col-md-4">
+          <h3 class="footer-logo">
+            ⚡ <span>PowerDrive</span>
+          </h3>
+          <p class="footer-about">
+            Drive the future with PowerDrive — find EV charging stations, explore showrooms, and power up a greener tomorrow.
+          </p>
+        </div>
+
+        
+        <div class="col-md-4">
+          <h5 class="footer-title">Quick Links</h5>
+          <ul class="list-unstyled footer-links">
+            <li><a href="{% url 'homepage' %}">🏠 Home</a></li>
+            <li><a href="{% url 'aboutpage' %}">About</a></li>
+            <li><a href="{% url 'chargepage' %}">⚡ Charge</a></li>
+            <li><a href="{% url 'storepage' %}">🛍️ Store</a></li>
+            <li><a href="{% url 'showroompage' %}">🚗 Showroom</a></li>
+            <li><a href="{% url 'washpage' %}">🚿 Wash</a></li>
+          </ul>
+        </div>
+
+        
+        <div class="col-md-4">
+          <h5 class="footer-title">Get in Touch</h5>
+          <p><i class="fa-solid fa-location-dot"></i>  Nashik, Maharashtra, India</p>
+          <p><i class="fa-solid fa-envelope"></i>  contact@powerdrive.com</p>
+          <p><i class="fa-solid fa-phone"></i>  +91 7773919511</p>
+
+          <div class="social-icons mt-3">
+            <a href="#"><i class="fa-brands fa-facebook" style="color: #1d3663;"></i></a>
+            <a href="https://www.instagram.com/kalyanisonawane1310/"><i class="fa-brands fa-instagram" style="color: #cb106b;"></i></a>
+            <a href="#"><i class="fa-brands fa-square-twitter" style="color: #2e7ee5;"></i></a>
+            <a href="https://www.linkedin.com/feed/"><i class="fa-brands fa-linkedin" style="color: #0ecae3;"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    
+    <div class="footer-bottom text-center py-3">
+      <p class="mb-0">&copy; 2025 <span>PowerDrive</span>. All Rights Reserved.</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="{% static 'js/script.js' %}"></script>
+</body>
+</html>

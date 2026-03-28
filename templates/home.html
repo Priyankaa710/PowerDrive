@@ -1,0 +1,705 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PowerDrive</title>
+
+    <link
+      rel="stylesheet"
+      href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css"
+    />
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.16.0/umd/popper.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+    />
+    <script
+      src="https://kit.fontawesome.com/1809c21635.js"
+      crossorigin="anonymous"
+    ></script>
+
+    <script src="{% static 'js/script.js' %}"></script>
+    <link rel="stylesheet" href="{% static 'css/main.css' %}" />
+  </head>
+  <body>
+    <!--Navbar -->
+    <nav class="navbar navbar-expand-lg ev-bg px-4 fixed-top">
+      <div class="container-fluid">
+        <a
+          class="navbar-brand d-flex align-items-center"
+          href="{% url 'homepage' %}"
+        >
+          <img
+            src="{% static 'images/logo/powerDrive.png' %}"
+            alt="PowerDrive Logo"
+            class="navbar-logo"
+          />
+        </a>
+
+        <button
+          class="navbar-toggler text-white border-white"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#evNavbar"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div
+          class="collapse navbar-collapse justify-content-center"
+          id="evNavbar"
+        >
+          <ul class="navbar-nav mb-2 mb-lg-0 gap-lg-3">
+            <li class="nav-item">
+              <a href="{% url 'homepage' %}" class="nav-link ev-nav-link active"
+                >Home</a
+              >
+            </li>
+            <li class="nav-item">
+              <a href="{% url 'aboutpage' %}" class="nav-link ev-nav-link"
+                >About</a
+              >
+            </li>
+            <li class="nav-item">
+              <a href="{% url 'chargepage' %}" class="nav-link ev-nav-link"
+                >Charge</a
+              >
+            </li>
+            <li class="nav-item">
+              <a href="{% url 'storepage' %}" class="nav-link ev-nav-link"
+                >Store</a
+              >
+            </li>
+            <li class="nav-item">
+              <a href="{% url 'showroompage' %}" class="nav-link ev-nav-link"
+                >Showroom</a
+              >
+            </li>
+            <li class="nav-item">
+              <a href="{% url 'washpage' %}" class="nav-link ev-nav-link"
+                >Wash</a
+              >
+            </li>
+          </ul>
+        </div>
+
+        <a class="ev-login-icon ms-lg-2" href="{% url 'loginpage' %}">
+          <i class="fa-solid fa-arrow-right-to-bracket"></i>
+        </a>
+      </div>
+    </nav>
+
+    {% if messages %}
+    <div class="toast-container position-fixed top-0 end-0 p-3">
+      {% for message in messages %}
+      <div class="toast text-bg-success" data-bs-delay="3000">
+        <div class="toast-body">{{ message }}</div>
+      </div>
+      {% endfor %}
+    </div>
+
+    <script>
+      document.querySelectorAll(".toast").forEach((t) => {
+        new bootstrap.Toast(t).show();
+      });
+    </script>
+    {% endif %}
+
+    <!-- EV Features Carousel -->
+    <div
+      id="featureCarousel"
+      class="carousel slide carousel-fade"
+      data-bs-ride="carousel"
+      data-bs-interval="3500"
+    >
+      <div class="carousel-inner">
+        <div class="carousel-item active">
+          <img
+            src="{% static 'images/logo/login_img.png' %}"
+            class="d-block w-100"
+            alt="EV Charging"
+          />
+          <div class="carousel-caption">
+            <h3 class="feature-heading1">Charge your EV anytime, anywhere</h3>
+          </div>
+        </div>
+
+        <div class="carousel-item">
+          <img
+            src="{% static 'images/feature2.png' %}"
+            class="d-block w-100"
+            alt="Find EV Stations"
+          />
+          <div class="carousel-caption">
+            <h3 class="feature-heading2">Find nearby charging stations</h3>
+          </div>
+        </div>
+
+        <div class="carousel-item">
+          <img
+            src="{% static 'images/feature3.jpg' %}"
+            class="d-block w-100"
+            alt="EV Store"
+          />
+          <div class="carousel-caption">
+            <h3>Explore EV stores & showrooms</h3>
+          </div>
+        </div>
+
+        <div class="carousel-item">
+          <img
+            src="{% static 'images/feature4.jpg' %}"
+            class="d-block w-100"
+            alt="Green Energy EV"
+          />
+          <div class="carousel-caption">
+            <h3>Empowering a greener tomorrow</h3>
+          </div>
+        </div>
+      </div>
+
+      <button
+        class="carousel-control-prev"
+        type="button"
+        data-bs-target="#featureCarousel"
+        data-bs-slide="prev"
+      >
+        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Previous</span>
+      </button>
+
+      <button
+        class="carousel-control-next"
+        type="button"
+        data-bs-target="#featureCarousel"
+        data-bs-slide="next"
+      >
+        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Next</span>
+      </button>
+    </div>
+
+    <div class="container mt-4">
+      <h5 class="section-title">Facilities</h5>
+
+      <div class="facility-container">
+        <!-- Charge -->
+        <div class="facility-card">
+          <div class="icon-circle">
+            <img src="{% static 'images/icons/charge_icon.png' %}" alt="" />
+          </div>
+          <h6>Charge</h6>
+        </div>
+
+        <!--Store -->
+        <div class="facility-card">
+          <div class="icon-circle">
+            <img src="{% static 'images/icons/store_icon.png' %}" alt="" />
+          </div>
+          <h6>Store</h6>
+        </div>
+
+        <!--Showroom -->
+        <div class="facility-card">
+          <div class="icon-circle">
+            <img src="{% static 'images/icons/showroom_icon.png' %}" alt="" />
+          </div>
+          <h6>Showroom</h6>
+        </div>
+
+        <!--Wash -->
+        <div class="facility-card">
+          <div class="icon-circle">
+            <img src="{% static 'images/icons/wash_icon.png' %}" alt="" />
+          </div>
+          <h6>Wash</h6>
+        </div>
+      </div>
+    </div>
+
+    <!-- Happy Clients Section -->
+    <div class="container">
+      <div class="section-box">
+        <div class="section-header">
+          <h5>4-Wheelers</h5>
+          <a
+            href="#"
+            id="viewAllBtn"
+            class="view-all"
+            data-bs-toggle="modal"
+            data-bs-target="#viewAllModal"
+            >View All</a
+          >
+        </div>
+
+        <div id="clientContainer" class="client-grid">
+          <div class="client-card">
+            <div class="client-logo">
+              <img src="{% static 'images/car_logo/tesla.png' %}" alt="Tesla" />
+            </div>
+            <h6>Tesla</h6>
+          </div>
+
+          <div class="client-card">
+            <div class="client-logo">
+              <img src="{% static 'images/car_logo/audi.png' %}" alt="Audi" />
+            </div>
+            <h6>Audi</h6>
+          </div>
+
+          <div class="client-card">
+            <div class="client-logo">
+              <img src="{% static 'images/car_logo/bmw.png' %}" alt="BMW" />
+            </div>
+            <h6>BMW</h6>
+          </div>
+
+          <div class="client-card">
+            <div class="client-logo">
+              <img
+                src="{% static 'images/car_logo/tata.png' %}"
+                alt="Tata Motors"
+              />
+            </div>
+            <h6>Tata Motors</h6>
+          </div>
+
+          <div class="client-card">
+            <div class="client-logo">
+              <img
+                src="{% static 'images/car_logo/mahindra.png' %}"
+                alt="Mahindra"
+              />
+            </div>
+            <h6>Mahindra</h6>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Popup Modal -->
+    <div
+      class="modal fade"
+      id="viewAllModal"
+      tabindex="-1"
+      aria-labelledby="viewAllModalLabel"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content modal-custom">
+          <div class="modal-header">
+            <h5 class="modal-title" id="viewAllModalLabel">
+              More 4-Wheeler Brands
+            </h5>
+            <button
+              type="button"
+              class="btn-close btn-close-white"
+              data-bs-dismiss="modal"
+              aria-label="Close"
+            ></button>
+          </div>
+          <div class="modal-body">
+            <div class="client-grid">
+              <div class="client-card">
+                <div class="client-logo">
+                  <img
+                    src="{% static 'images/car_logo/tesla.png' %}"
+                    alt="Tesla"
+                  />
+                </div>
+                <h6>Tesla</h6>
+              </div>
+
+              <div class="client-card">
+                <div class="client-logo">
+                  <img
+                    src="{% static 'images/car_logo/audi.png' %}"
+                    alt="Audi"
+                  />
+                </div>
+                <h6>Audi</h6>
+              </div>
+
+              <div class="client-card">
+                <div class="client-logo">
+                  <img src="{% static 'images/car_logo/bmw.png' %}" alt="BMW" />
+                </div>
+                <h6>BMW</h6>
+              </div>
+
+              <div class="client-card">
+                <div class="client-logo">
+                  <img
+                    src="{% static 'images/car_logo/tata.png' %}"
+                    alt="Tata Motors"
+                  />
+                </div>
+                <h6>Tata Motors</h6>
+              </div>
+
+              <div class="client-card">
+                <div class="client-logo">
+                  <img
+                    src="{% static 'images/car_logo/mahindra.png' %}"
+                    alt="Mahindra"
+                  />
+                </div>
+                <h6>Mahindra</h6>
+              </div>
+
+              <div class="client-card">
+                <div class="client-logo">
+                  <img
+                    src="{% static 'images/car_logo/Volvo.png' %}"
+                    alt="BYD"
+                  />
+                </div>
+                <h6>Volvo</h6>
+              </div>
+
+              <div class="client-card">
+                <div class="client-logo">
+                  <img src="{% static 'images/car_logo/byd.png' %}" alt="BYD" />
+                </div>
+                <h6>BYD</h6>
+              </div>
+              <div class="client-card">
+                <div class="client-logo">
+                  <img
+                    src="{% static 'images/car_logo/hyundai.png' %}"
+                    alt="Hyundai"
+                  />
+                </div>
+                <h6>Hyundai</h6>
+              </div>
+
+              <div class="client-card">
+                <div class="client-logo">
+                  <img
+                    src="{% static 'images/car_logo/mg.png' %}"
+                    alt="MG Motors"
+                  />
+                </div>
+                <h6>MG Motors</h6>
+              </div>
+
+              <div class="client-card">
+                <div class="client-logo">
+                  <img
+                    src="{% static 'images/car_logo/toyota.png' %}"
+                    alt="Toyota"
+                  />
+                </div>
+                <h6>Toyota</h6>
+              </div>
+
+              <div class="client-card">
+                <div class="client-logo">
+                  <img
+                    src="{% static 'images/car_logo/nissan.png' %}"
+                    alt="Nissan"
+                  />
+                </div>
+                <h6>Nissan</h6>
+              </div>
+
+              <div class="client-card">
+                <div class="client-logo">
+                  <img
+                    src="{% static 'images/car_logo/kia.png' %}"
+                    alt="Nissan"
+                  />
+                </div>
+                <h6>Kia</h6>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="container">
+      <div class="brand-section">
+        <div class="brand-header">
+          <h5>2-Wheelers</h5>
+          <a
+            href="#"
+            id="showAllBtn"
+            class="show-all"
+            data-bs-toggle="modal"
+            data-bs-target="#allBikesModal"
+            >View All</a
+          >
+        </div>
+
+        <div id="bikeContainer" class="bike-grid">
+          <div class="bike-card">
+            <div class="bike-logo">
+              <img
+                src="{% static 'images/car_logo/bike_logo/ola.png' %}"
+                alt="Ola"
+              />
+            </div>
+            <h6>Ola Electric</h6>
+          </div>
+
+          <div class="bike-card">
+            <div class="bike-logo">
+              <img
+                src="{% static 'images/car_logo/bike_logo/ather.jpg' %}"
+                alt="Ather"
+              />
+            </div>
+            <h6>Ather Energy</h6>
+          </div>
+
+          <div class="bike-card">
+            <div class="bike-logo">
+              <img
+                src="{% static 'images/car_logo/bike_logo/hero.jpg' %}"
+                alt="Hero"
+              />
+            </div>
+            <h6>Hero Electric</h6>
+          </div>
+
+          <div class="bike-card">
+            <div class="bike-logo">
+              <img
+                src="{% static 'images/car_logo/bike_logo/bajaj.png' %}"
+                alt="Bajaj"
+              />
+            </div>
+            <h6>Bajaj</h6>
+          </div>
+
+          <div class="bike-card">
+            <div class="bike-logo">
+              <img
+                src="{% static 'images/car_logo/bike_logo/tvs.png' %}"
+                alt="TVS"
+              />
+            </div>
+            <h6>TVS</h6>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal Popup -->
+    <div
+      class="modal fade"
+      id="allBikesModal"
+      tabindex="-1"
+      aria-labelledby="allBikesModalLabel"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content modal-bikes">
+          <div class="modal-header">
+            <h5 class="modal-title" id="allBikesModalLabel">
+              More 2-Wheeler Brands
+            </h5>
+            <button
+              type="button"
+              class="btn-close btn-close-white"
+              data-bs-dismiss="modal"
+              aria-label="Close"
+            ></button>
+          </div>
+          <div class="modal-body">
+            <div class="bike-grid">
+              <div class="bike-card">
+                <div class="bike-logo">
+                  <img
+                    src="{% static 'images/car_logo/bike_logo/ola.png' %}"
+                    alt="Ola"
+                  />
+                </div>
+                <h6>Ola Electric</h6>
+              </div>
+
+              <div class="bike-card">
+                <div class="bike-logo">
+                  <img
+                    src="{% static 'images/car_logo/bike_logo/ather.jpg' %}"
+                    alt="Ather"
+                  />
+                </div>
+                <h6>Ather Energy</h6>
+              </div>
+
+              <div class="bike-card">
+                <div class="bike-logo">
+                  <img
+                    src="{% static 'images/car_logo/bike_logo/hero.jpg' %}"
+                    alt="Hero"
+                  />
+                </div>
+                <h6>Hero Electric</h6>
+              </div>
+
+              <div class="bike-card">
+                <div class="bike-logo">
+                  <img
+                    src="{% static 'images/car_logo/bike_logo/bajaj.png' %}"
+                    alt="Bajaj"
+                  />
+                </div>
+                <h6>Bajaj</h6>
+              </div>
+
+              <div class="bike-card">
+                <div class="bike-logo">
+                  <img
+                    src="{% static 'images/car_logo/bike_logo/tvs.png' %}"
+                    alt="TVS"
+                  />
+                </div>
+                <h6>TVS</h6>
+              </div>
+
+              <div class="bike-card">
+                <div class="bike-logo">
+                  <img
+                    src="{% static 'images/car_logo/bike_logo/revolt.png' %}"
+                    alt="Revolt"
+                  />
+                </div>
+                <h6>Revolt Motors</h6>
+              </div>
+
+              <div class="bike-card">
+                <div class="bike-logo">
+                  <img
+                    src="{% static 'images/car_logo/bike_logo/ampere.png' %}"
+                    alt="Ampere"
+                  />
+                </div>
+                <h6>Ampere</h6>
+              </div>
+
+              <div class="bike-card">
+                <div class="bike-logo">
+                  <img
+                    src="{% static 'images/car_logo/bike_logo/pure.png' %}"
+                    alt="pure"
+                  />
+                </div>
+                <h6>PURE EV</h6>
+              </div>
+
+              <div class="bike-card">
+                <div class="bike-logo">
+                  <img
+                    src="{% static 'images/car_logo/bike_logo/okianava.png' %}"
+                    alt="Okinawa"
+                  />
+                </div>
+                <h6>Okinawa</h6>
+              </div>
+              <div class="bike-card">
+                <div class="bike-logo">
+                  <img
+                    src="{% static 'images/car_logo/bike_logo/tork.png' %}"
+                    alt="tork"
+                  />
+                </div>
+                <h6>Tork Motors</h6>
+              </div>
+              <div class="bike-card">
+                <div class="bike-logo">
+                  <img
+                    src="{% static 'images/car_logo/bike_logo/simplenergy.png' %}"
+                    alt="simplenrgy"
+                  />
+                </div>
+                <h6>Simple Energy</h6>
+              </div>
+              <div class="bike-card">
+                <div class="bike-logo">
+                  <img
+                    src="{% static 'images/car_logo/bike_logo/okiya.jpg' %}"
+                    alt="okiyaev"
+                  />
+                </div>
+                <h6>Okaya EV</h6>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!--  Footer -->
+    <footer class="powerdrive-footer text-light">
+      <div class="container py-5">
+        <div class="row gy-4">
+          <div class="col-md-4">
+            <h3 class="footer-logo">
+              <img src="{% static 'images/logo/powerDrive.png' %}" alt="" />
+            </h3>
+            <p class="footer-about">
+              Drive the future with PowerDrive — find EV charging stations,
+              explore showrooms, and power up a greener tomorrow.
+            </p>
+          </div>
+
+          <div class="col-md-4">
+            <h5 class="footer-title">Quick Links</h5>
+            <ul class="list-unstyled footer-links">
+              <li><a href="{% url 'homepage' %}">🏠 Home</a></li>
+              <li><a href="{% url 'aboutpage' %}">About</a></li>
+              <li><a href="{% url 'chargepage' %}">⚡ Charge</a></li>
+              <li><a href="{% url 'storepage' %}">🛍️ Store</a></li>
+              <li><a href="{% url 'showroompage' %}">🚗 Showroom</a></li>
+              <li><a href="{% url 'washpage' %}">🚿 Wash</a></li>
+            </ul>
+          </div>
+
+          <div class="col-md-4">
+            <h5 class="footer-title">Get in Touch</h5>
+            <p>
+              <i class="fa-solid fa-location-dot"></i> Nashik, Maharashtra,
+              India
+            </p>
+            <p><i class="fa-solid fa-envelope"></i> contact@powerdrive.com</p>
+            <p><i class="fa-solid fa-phone"></i></p>
+
+            <div class="social-icons mt-3">
+              <a href="#"
+                ><i class="fa-brands fa-facebook" style="color: #1d3663"></i
+              ></a>
+              <a href="#"
+                ><i class="fa-brands fa-instagram" style="color: #cb106b"></i
+              ></a>
+              <a href="#"
+                ><i
+                  class="fa-brands fa-square-twitter"
+                  style="color: #2e7ee5"
+                ></i
+              ></a>
+              <a href="#"
+                ><i class="fa-brands fa-linkedin" style="color: #0ecae3"></i
+              ></a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom text-center py-3">
+        <p class="mb-0">
+          &copy; 2025 <span>PowerDrive</span>. All Rights Reserved.
+        </p>
+      </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="{% static 'js/script.js'  %}"></script>
+  </body>
+</html>
