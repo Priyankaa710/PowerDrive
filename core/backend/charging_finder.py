@@ -3,7 +3,7 @@ import requests
 from core.backend.city_lat_lon import geocode_city
 from concurrent.futures import ThreadPoolExecutor
 findkm = 100  
-api_key = "91d5eb78-6274-4045-9e0d-0be4cb9fb366"
+api_key = ""
 def fetch_data(lat_lon):
     lat, lon = lat_lon
     global api_key
@@ -22,7 +22,6 @@ def fetch_data(lat_lon):
     
 
 def count_ev_stations_on_route(geometry_cords):
-    
     osrm_url = geometry_cords
     res = requests.get(osrm_url, timeout=20)
     data = res.json()
